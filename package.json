@@ -1,0 +1,28 @@
+{
+  "name": "havenora-site",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "logo": "node tools/logo.mjs",
+    "render": "node tools/render.mjs",
+    "frames": "node tools/extract-frames.mjs",
+    "photos": "node tools/import-photos.mjs",
+    "stock": "node tools/fetch-stock.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource/instrument-serif": "^5.3.0",
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.30"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.65.2",
+    "sharp": "^0.35.6",
+    "three": "^0.187.0",
+    "vite": "^8.4.1"
+  }
+}

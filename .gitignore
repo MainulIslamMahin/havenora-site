@@ -1,0 +1,22 @@
+# dependencies and build output
+node_modules
+dist
+
+# local tool scratch output (screenshots, previews, logs)
+tools/.preview
+tools/for-gemini
+*.log
+
+# source images dropped in for `npm run photos` / `npm run frames` (large, personal)
+tools/incoming/*
+!tools/incoming/.gitkeep
+
+# secrets (e.g. PEXELS_API_KEY) and OS/editor clutter
+.env
+.env.*
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*
+!.vscode/extensions.json
+.idea

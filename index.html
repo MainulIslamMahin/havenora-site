@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Havenora | Find Your Place. Build Your Future.</title>
+  <meta name="description" content="Havenora: land, apartments, flats, residential and commercial property. Find Your Place. Build Your Future." />
+  <meta name="theme-color" content="#121A26" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <meta property="og:title" content="Havenora | Find Your Place. Build Your Future." />
+  <meta property="og:description" content="Land, apartments, flats, residential and commercial property, planned and built with care." />
+  <meta property="og:image" content="/images/keys.webp" />
+  <link rel="preload" as="image" href="/frames/story-m/0001.webp" media="(max-width: 820px)" fetchpriority="high" />
+  <link rel="preload" as="image" href="/frames/story/0001.webp" media="(min-width: 821px)" fetchpriority="high" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "RealEstateAgent",
+    "name": "Havenora",
+    "slogan": "Find Your Place. Build Your Future.",
+    "description": "Land, apartments, flats, residential and commercial property, planned and built with care.",
+    "logo": "brand/logo-full-dark.png",
+    "image": "images/keys.webp",
+    "foundingDate": "2008",
+    "makesOffer": [
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Residential property" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Land and plots" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Apartments" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Flats" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Commercial property" } }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav" data-nav>
+    <a class="nav__brand" href="#main" aria-label="Havenora home">
+      <img src="/brand/logo-light.webp" alt="Havenora" width="246" height="64" />
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#properties">Properties</a>
+      <a href="#story">Process</a>
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+    </nav>
+    <a class="btn btn--gold nav__cta" href="#contact">Book a visit</a>
+    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="menu" data-menu-btn>
+      <span class="nav__menu-lines" aria-hidden="true"></span><span class="sr-only">Menu</span>
+    </button>
+  </header>
+  <div class="menu" id="menu" data-menu hidden>
+    <nav aria-label="Mobile">
+      <a href="#properties">Properties</a>
+      <a href="#story">Process</a>
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <p class="menu__tag">Find Your Place. Build Your Future.</p>
+  </div>
+
+  <main id="main">
+    <!-- Scroll story: pinned canvas frame sequence -->
+    <section class="story" id="story" data-section="story">
+      <div class="story__stage">
+        <picture>
+          <source media="(max-width: 820px)" srcset="/frames/story-m/0001.webp" />
+          <img class="story__poster" src="/frames/story/0001.webp" alt="" fetchpriority="high" />
+        </picture>
+        <canvas class="story__canvas" role="img" aria-label="A Havenora villa drawn as a blueprint, rising from its foundation to a finished home at dusk"></canvas>
+        <div class="story__loader" aria-hidden="true"></div>
+        <div class="story__chapters container" data-chapters></div>
+        <div class="story__progress container" data-progress aria-hidden="true"></div>
+        <div class="scroll-hint" aria-hidden="true"><span></span>Scroll</div>
+      </div>
+    </section>
+
+    <!-- HOME text mask -->
+    <section class="mask" id="mask" data-section="mask" aria-label="Home">
+      <div class="mask__stage">
+        <svg class="mask__svg" aria-hidden="true">
+          <defs>
+            <mask id="home-mask" maskUnits="userSpaceOnUse">
+              <rect class="mask__white" fill="#fff" />
+              <g class="mask__zoom"><text class="mask__word" fill="#000" text-anchor="middle" dominant-baseline="central">HOME</text></g>
+            </mask>
+          </defs>
+          <image class="mask__img" preserveAspectRatio="xMidYMid slice" />
+          <rect class="mask__cover" fill="#121A26" mask="url(#home-mask)" />
+        </svg>
+        <div class="mask__caption container">
+          <span>Planned</span><span>Built</span><span>Finished</span><span>Handed over</span>
+        </div>
+      </div>
+    </section>
+    <!-- Your place, ready + What we offer -->
+    <section class="keys" id="projects" data-section="keys">
+      <div class="keys__stage">
+        <img class="keys__img" src="/images/keys.webp" alt="A finished Havenora villa at dusk, pool and windows lit" loading="lazy" />
+        <div class="keys__content container">
+          <div class="keys__head">
+            <p class="eyebrow keys__line">06 · Handover</p>
+            <h2 class="display keys__title"><span class="keys__line">Your place,</span><span class="keys__line"><em>ready.</em></span></h2>
+            <div class="keys__cta keys__line">
+              <a class="btn btn--gold" href="#contact">Book a visit</a>
+              <a class="btn btn--ghost" href="#properties">Explore properties</a>
+            </div>
+          </div>
+          <dl class="keys__facts" data-facts></dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="offer" id="properties" data-section="offer">
+      <div class="offer__stage">
+        <header class="offer__head container">
+          <div>
+            <p class="eyebrow">07 · What we offer</p>
+            <h2 class="display offer__title">What we <em>offer.</em></h2>
+          </div>
+          <p class="offer__count" aria-hidden="true"><span data-count>01</span><small>/ <span data-total>05</span></small></p>
+        </header>
+        <div class="offer__viewport">
+          <ul class="offer__track" data-track></ul>
+        </div>
+        <div class="offer__bar container" aria-hidden="true"><span data-bar></span></div>
+      </div>
+    </section>
+    <!-- About: stats -->
+    <section class="stats" id="about" data-section="stats">
+      <img class="stats__bg" src="/images/stats.webp" alt="" loading="lazy" />
+      <div class="stats__inner container">
+        <div class="stats__head">
+          <p class="eyebrow">08 · About Havenora</p>
+          <div class="stats__ghosts" aria-hidden="true">
+            <span class="stats__ghost">Building futures</span>
+          </div>
+          <h2 class="display stats__title">Building futures<br /><em>since <span class="odo" data-odo data-since></span>.</em></h2>
+          <div class="stats__ghosts" aria-hidden="true">
+            <span class="stats__ghost">Building futures</span>
+          </div>
+          <p class="stats__lede">One team from the first survey to the final key: land, apartments, flats, homes and commercial space, planned and built to last.</p>
+        </div>
+        <dl class="stats__grid" data-stats></dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contact" data-section="footer">
+    <div class="cta">
+      <img class="cta__bg" src="/images/mask.webp" alt="" loading="lazy" />
+      <div class="cta__inner container">
+        <div class="cta__copy">
+          <p class="eyebrow">09 · Start yours</p>
+          <h2 class="display cta__title">Start <em>yours.</em></h2>
+          <p class="cta__lede">Tell us what you are looking for. A Havenora advisor will call you back within one business day.</p>
+          <ul class="cta__contact" data-contact></ul>
+        </div>
+        <form class="form" data-form novalidate>
+          <div class="form__row">
+            <label class="field"><span>Full name</span><input name="name" autocomplete="name" required /></label>
+            <label class="field"><span>Phone</span><input name="phone" type="tel" autocomplete="tel" required /></label>
+          </div>
+          <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required /></label>
+          <fieldset class="field field--chips">
+            <legend>Interested in</legend>
+            <div class="chips" data-chips></div>
+          </fieldset>
+          <label class="field"><span>Message <small>(optional)</small></span><textarea name="message" rows="3"></textarea></label>
+          <button class="btn btn--gold form__submit" type="submit">Book a visit</button>
+          <p class="form__status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+
+    <div class="foot container">
+      <div class="foot__brand">
+        <img src="/brand/logo-full-light.webp" alt="Havenora: Find Your Place. Build Your Future." width="300" height="78" loading="lazy" />
+      </div>
+      <nav class="foot__col" aria-label="Properties"><h3>Properties</h3><ul data-foot-cats></ul></nav>
+      <nav class="foot__col" aria-label="Company"><h3>Company</h3><ul>
+        <li><a href="#story">Our process</a></li><li><a href="#projects">Projects</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li>
+      </ul></nav>
+      <nav class="foot__col" aria-label="Social"><h3>Follow</h3><ul data-social></ul></nav>
+    </div>
+    <div class="foot__legal container">
+      <span>© <span data-year></span> Havenora. All rights reserved.</span>
+      <span>Land · Apartments · Flats · Residential · Commercial</span>
+    </div>
+    <div class="wordmark" aria-hidden="true">
+      <div class="wordmark__crest container">
+        <span class="wordmark__rule"></span>
+        <img class="wordmark__mark" src="/brand/mark-light.png" alt="" width="58" height="40" loading="lazy" />
+        <span class="wordmark__rule"></span>
+      </div>
+      <p class="wordmark__tag">Find Your Place <i>·</i> Build Your Future</p>
+      <div class="wordmark__clip"><span class="wordmark__text">HAVENORA</span></div>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

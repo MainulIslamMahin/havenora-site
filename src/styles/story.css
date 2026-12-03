@@ -1,0 +1,76 @@
+.story { position: relative; }
+.story__stage { position: relative; height: 100vh; overflow: hidden; }
+.story__poster, .story__canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.story__poster { object-fit: cover; z-index: 1; transition: opacity 0.6s; }
+.story__poster.is-hidden { opacity: 0; }
+.story__canvas { display: block; }
+.story__stage::after { z-index: 1; }
+.story__loader {
+  position: absolute; z-index: 3; left: 0; bottom: 0; height: 2px; width: 100%;
+  background: var(--gold); transform-origin: left; transform: scaleX(var(--p, 0));
+  transition: transform 0.3s, opacity 0.8s 0.4s;
+}
+.story__loader.is-done { opacity: 0; }
+.story__stage::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(14, 17, 22, 0.45) 0%, rgba(14, 17, 22, 0.12) 40%, rgba(14, 17, 22, 0) 60%),
+    linear-gradient(0deg, rgba(14, 17, 22, 0.35) 0%, rgba(14, 17, 22, 0) 22%);
+}
+.scroll-hint {
+  position: absolute; z-index: 3; right: var(--gutter); bottom: 2rem;
+  display: flex; flex-direction: column; align-items: center; gap: 0.7rem;
+  font-size: 0.68rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--stone-dim);
+}
+.scroll-hint span { width: 1px; height: 46px; background: linear-gradient(var(--gold), transparent); animation: hint 2.2s var(--ease) infinite; transform-origin: top; }
+@keyframes hint { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+
+/* ---- chapters ---- */
+.story__chapters { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.chapter {
+  position: absolute; left: var(--gutter); top: 50%; transform: translateY(-45%);
+  max-width: min(46rem, 60vw);
+}
+.chapter__title { display: flex; flex-direction: column; text-shadow: 0 2px 30px rgba(0, 0, 0, 0.35); }
+.chapter__body, .chapter__tagline { text-shadow: 0 1px 14px rgba(0, 0, 0, 0.55); }
+.chapter__line { display: block; will-change: transform, opacity, filter; }
+/* only the first chapter shows before the story timeline takes over (GSAP inline styles then win) */
+.chapter:not(:first-child) .chapter__line { opacity: 0; visibility: hidden; }
+.chapter__title em { display: inline-block; padding-right: 0.08em; }
+.chapter__body { font-size: var(--fs-lede); color: rgba(240, 236, 228, 0.9); max-width: 36ch; margin: 1.8rem 0 0; }
+.chapter__tagline {
+  margin: 1.4rem 0 0; color: var(--gold-hi); font-size: 0.82rem; letter-spacing: 0.18em; text-transform: uppercase;
+  display: flex; align-items: center; gap: 0.9rem;
+}
+.chapter__tagline::before { content: ''; width: 2.4rem; height: 1px; background: var(--gold); }
+.story.is-static .chapter:not(:first-child) { display: none; }
+
+/* ---- progress ---- */
+.story__progress {
+  position: absolute; z-index: 3; left: 0; right: 0; bottom: 2.2rem;
+  display: grid; grid-template-columns: repeat(5, minmax(0, 9rem)); gap: 1rem;
+  pointer-events: none;
+}
+.progress__seg { display: flex; flex-direction: column; gap: 0.6rem; }
+.progress__label {
+  font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(233, 228, 218, 0.4);
+  transition: color 0.5s;
+}
+.progress__seg.is-active .progress__label { color: var(--stone); }
+.progress__track { position: relative; height: 1px; background: rgba(233, 228, 218, 0.18); overflow: hidden; }
+.progress__fill { position: absolute; inset: 0; background: var(--gold); transform-origin: left; transform: scaleX(var(--f, 0)); }
+
+@media (max-width: 820px) {
+  .story__stage::after {
+    background: linear-gradient(0deg, rgba(14, 17, 22, 0.75) 0%, rgba(14, 17, 22, 0.35) 38%, rgba(14, 17, 22, 0) 60%);
+  }
+  .chapter { top: auto; bottom: 6.5rem; transform: none; max-width: calc(100vw - 2 * var(--gutter)); }
+  .chapter .display { font-size: clamp(2.6rem, 12vw, 3.6rem); }
+  .chapter__body { font-size: 0.95rem; margin-top: 1rem; }
+  .story__progress { grid-template-columns: repeat(5, 1fr); gap: 0.5rem; bottom: 1.6rem; }
+  .progress__label { font-size: 0.56rem; letter-spacing: 0.12em; }
+  .scroll-hint { display: none; }
+}
+
+/* chapters after the first stay hidden until GSAP takes over (avoids a flash before scripts attach) */
+.chapter:not(:first-child) .chapter__line { opacity: 0; visibility: hidden; }

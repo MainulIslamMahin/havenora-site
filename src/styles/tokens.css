@@ -1,0 +1,24 @@
+:root {
+  --ink: #121a26;
+  --navy: #141b26;
+  --navy-2: #1b2433;
+  --stone: #e9e4da;
+  --stone-dim: rgba(233, 228, 218, 0.78);
+  --stone-faint: rgba(233, 228, 218, 0.14);
+  --gold: #c9a45c;
+  --gold-hi: #e2c486;
+  --teal: #3fb8c4;
+
+  --serif: 'Instrument Serif', 'Times New Roman', serif;
+  --sans: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --fs-display: clamp(3rem, 7.2vw, 7.5rem);
+  --fs-h2: clamp(2.4rem, 5vw, 5rem);
+  --fs-lede: clamp(1rem, 1.25vw, 1.2rem);
+  --fs-eyebrow: 0.72rem;
+
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --nav-h: 76px;
+  --radius: 999px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
