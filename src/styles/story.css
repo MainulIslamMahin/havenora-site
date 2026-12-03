@@ -61,9 +61,26 @@
 .progress__fill { position: absolute; inset: 0; background: var(--gold); transform-origin: left; transform: scaleX(var(--f, 0)); }
 
 @media (max-width: 820px) {
+  .story__stage { height: 100svh; }
   .story__stage::after {
     background: linear-gradient(0deg, rgba(14, 17, 22, 0.75) 0%, rgba(14, 17, 22, 0.35) 38%, rgba(14, 17, 22, 0) 60%);
   }
+  .story__poster { object-position: 62% 50%; }
+}
+/* portrait phones: picture in the top ~58%, text on a dark band below it */
+@media (max-width: 820px) and (orientation: portrait) {
+  .story__stage::after {
+    background: linear-gradient(180deg, rgba(14, 17, 22, 0) 0%, rgba(14, 17, 22, 0) 46%, rgba(14, 17, 22, 0.82) 60%, rgba(14, 17, 22, 0.94) 100%);
+  }
+  .story__poster { height: 58%; }
+  .chapter { bottom: 5.4rem; }
+  .chapter .display { font-size: clamp(2.3rem, 10.5vw, 3.2rem); }
+  .chapter .eyebrow { margin-bottom: 0.9rem; }
+  .chapter__body { font-size: 0.9rem; line-height: 1.5; margin-top: 0.8rem; }
+  .chapter__tagline { margin-top: 1rem; }
+  .story__progress { bottom: 1.4rem; }
+}
+@media (max-width: 820px) {
   .chapter { top: auto; bottom: 6.5rem; transform: none; max-width: calc(100vw - 2 * var(--gutter)); }
   .chapter .display { font-size: clamp(2.6rem, 12vw, 3.6rem); }
   .chapter__body { font-size: 0.95rem; margin-top: 1rem; }
@@ -72,5 +89,3 @@
   .scroll-hint { display: none; }
 }
 
-/* chapters after the first stay hidden until GSAP takes over (avoids a flash before scripts attach) */
-.chapter:not(:first-child) .chapter__line { opacity: 0; visibility: hidden; }

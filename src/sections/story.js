@@ -16,7 +16,8 @@ export function initStory() {
 
   const mobile = window.matchMedia(`(max-width: ${STORY.mobileBreakpoint}px)`).matches;
   const source = createImageSequence({ count: STORY.count, url: mobile ? STORY.mobile : STORY.desktop });
-  const player = createCanvasPlayer(canvas, source, { focusX: mobile ? 0.62 : 0.5 });
+  const portrait = () => mobile && window.innerHeight > window.innerWidth;
+  const player = createCanvasPlayer(canvas, source, { focusX: mobile ? 0.62 : 0.5, area: () => (portrait() ? 0.58 : 1) });
 
   source.ready.then(() => { player.resize(); poster.classList.add('is-hidden'); });
   source.onProgress((n, total) => {

@@ -39,18 +39,18 @@ export function initOffer() {
   let focus = -1;
 
   function depth() {
-    const vw = window.innerWidth, mid = vw / 2;
+    const vw = window.innerWidth, mid = vw / 2, phone = vw <= 820;
     let best = 0, bestD = Infinity;
     cards.forEach((card, i) => {
       const r = card.getBoundingClientRect();
       const d = (r.left + r.width / 2 - mid) / (vw * 0.55);
       const a = Math.min(1, Math.abs(d));
       gsap.set(card, {
-        rotationY: -Math.max(-1, Math.min(1, d)) * 26,
-        z: -a * 160,
+        rotationY: -Math.max(-1, Math.min(1, d)) * (phone ? 14 : 26),
+        z: -a * (phone ? 90 : 160),
         scale: 1 - a * 0.1,
-        opacity: 1 - a * 0.5,
-        filter: `blur(${(a * 6).toFixed(2)}px)`,
+        opacity: 1 - a * (phone ? 0.45 : 0.5),
+        filter: `blur(${(a * (phone ? 2.5 : 6)).toFixed(2)}px)`,
       });
       if (Math.abs(d) < bestD) { bestD = Math.abs(d); best = i; }
     });

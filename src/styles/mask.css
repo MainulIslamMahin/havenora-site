@@ -13,6 +13,7 @@
 }
 .mask__caption span:not(:last-child)::after { content: '·'; margin-left: clamp(1.2rem, 4vw, 4rem); color: var(--gold); }
 @media (max-width: 820px) {
+  .mask__stage { height: 100svh; }
   .mask__caption { display: grid; grid-template-columns: repeat(2, auto); justify-content: center; gap: 0.7rem 2.2rem; bottom: 10vh; font-size: 0.6rem; letter-spacing: 0.22em; text-align: center; }
   .mask__caption span::after { display: none; }
 }
