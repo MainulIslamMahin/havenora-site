@@ -70,6 +70,8 @@
   .fact__value { font-size: 2rem; }
   .fact__label { font-size: 0.72rem; }
   .keys__stage, .offer__stage { height: 100svh; }
-  .offer__track { --card-w: 76vw; gap: 1.2rem; }
+  .offer__track { --card-w: min(80vw, 340px); gap: 1.2rem; }
+  .card__title { font-size: 2.1rem; }
+  .card__body { font-size: 0.86rem; }
   .offer__count { font-size: 2.2rem; }
 }

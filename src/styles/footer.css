@@ -103,6 +103,12 @@
 @media (max-width: 820px) {
   .stats { min-height: 100svh; }
   .stats__ghosts { display: none; }
+  /* finger-sized tap targets */
+  .chip span { padding: 0.65rem 1.05rem; font-size: 0.86rem; }
+  .chips { gap: 0.55rem; }
+  .foot__col ul { gap: 0.25rem; }
+  .foot__col a { display: inline-block; padding: 0.45rem 0; }
+  .form__submit { justify-self: stretch; justify-content: center; min-height: 3.2rem; }
 }
 @media (max-width: 900px) {
   .wordmark__tag { font-size: 0.6rem; letter-spacing: 0.26em; }
